@@ -1,0 +1,2 @@
+import {supabase,configured,notice} from "./shared.js";
+document.querySelector("#resetForm").addEventListener("submit",async e=>{e.preventDefault();if(!configured)return notice("Supabase is not configured.",true);const a=document.querySelector("#password").value,b=document.querySelector("#confirm").value;if(a!==b)return notice("Passwords do not match.",true);const {error}=await supabase.auth.updateUser({password:a});if(error)notice(error.message,true);else{notice("Password changed. You can now sign in.");setTimeout(()=>location.href="login.html",1800);}});

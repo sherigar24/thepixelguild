@@ -1,0 +1,3 @@
+import {supabase,requireAdmin,notice} from "./shared.js";
+const session=await requireAdmin();if(!session)throw new Error("Admin login required");
+document.querySelector("#passwordForm").addEventListener("submit",async e=>{e.preventDefault();const a=document.querySelector("#newPassword").value,b=document.querySelector("#confirmPassword").value;if(a.length<8){notice("Use at least 8 characters.",true);return;}if(a!==b){notice("Passwords do not match.",true);return;}const {error}=await supabase.auth.updateUser({password:a});if(error)notice(error.message,true);else notice("Password updated successfully.");});

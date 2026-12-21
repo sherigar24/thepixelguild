@@ -1,0 +1,5 @@
+import {supabase,configured,notice} from "./shared.js";
+const form=document.querySelector("#loginForm");
+if(!configured)notice("Supabase is not configured yet. Follow the setup steps in README.md.",true);
+form.addEventListener("submit",async e=>{e.preventDefault();if(!configured)return;const {error}=await supabase.auth.signInWithPassword({email:document.querySelector("#email").value,password:document.querySelector("#password").value});if(error){notice(error.message,true);return;}location.href="dashboard.html";});
+document.querySelector("#forgot").addEventListener("click",async e=>{e.preventDefault();if(!configured)return;const email=document.querySelector("#email").value;if(!email){notice("Enter your admin email first.",true);return;}const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname.replace("login.html","reset-password.html")});notice(error?error.message:"If the address is registered, a password reset email has been sent.",!!error);});

@@ -1,0 +1,4 @@
+import {configured,getFeatures,card,escapeHtml} from "./shared.js";
+const grid=document.querySelector("#galleryGrid"),cats=document.querySelector("#categories");
+if(!configured)grid.innerHTML='<div class="empty">Connect Supabase to display the gallery. See README.md.</div>';
+else try{const rows=await getFeatures();const categories=[...new Set(rows.map(x=>x.category).filter(Boolean))];cats.innerHTML='<a class="chip" href="gallery.html">All work</a>'+categories.map(c=>`<a class="chip" href="#${encodeURIComponent(c)}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</a>`).join("");const draw=(list)=>grid.innerHTML=list.length?list.map(card).join(""):'<div class="empty">No published photographs in this collection yet.</div>';draw(rows);cats.addEventListener("click",e=>{const c=e.target.dataset.cat;if(c){e.preventDefault();draw(rows.filter(x=>x.category===c));}});}catch(e){grid.innerHTML=`<div class="empty">${escapeHtml(e.message)}</div>`;}
