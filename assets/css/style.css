@@ -8,5 +8,7 @@
 #photoSubmissionForm .consent{display:flex;gap:10px;align-items:flex-start;color:#bdb8ac;font-size:13px;line-height:1.6;text-transform:none;letter-spacing:0}
 #photoSubmissionForm .consent input{margin-top:3px;accent-color:var(--gold);flex:0 0 auto}
 #photoSubmissionForm button:disabled{opacity:.55;cursor:wait}
-.hp-field{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.hp-field {
+    display: none !important;
+}
 .submission-preview{max-width:260px;max-height:180px;object-fit:contain;margin-top:12px;border:1px solid #333}
