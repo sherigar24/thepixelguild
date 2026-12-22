@@ -37,7 +37,9 @@ form.addEventListener("submit",async e=>{
    image_path:uploadedPath,
    status:"pending"
   };
-  const {data,error}=await supabase.from("photo_submissions").insert(row).select("id").single();
+  const { error } = await supabase
+  .from("photo_submissions")
+  .insert(row);
   if(error)throw error;
   // Email is sent by the database-triggered Supabase Edge Function, not from browser code.
   show("Thank you! Your photograph has been submitted for editorial review. We will contact you by email if we need more information.");
