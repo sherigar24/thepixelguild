@@ -60,3 +60,40 @@
     box-sizing: border-box;
     max-width: 100%;
 }
+
+/* Header social media icons */
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-right: 12px;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d9bd72;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.social-links svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.social-links a:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .social-links {
+        gap: 16px;
+    }
+}
