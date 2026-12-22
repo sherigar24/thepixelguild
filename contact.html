@@ -1,3 +1,48 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="The Pixel Guild — Celebrating the art of photography."><title>Contact | The Pixel Guild</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/style.css"></head><body><header class="header"><div class="wrap head"><a href="index.html"><img class="logo" src="assets/images/pixel-guild-logo.webp" alt="The Pixel Guild"></a><nav class="nav"><a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="about.html">Our Guild</a><a href="contact.html">Contact</a></nav><div class="head-actions"><a class="outline" href="admin/login.html">Admin Login</a><a class="gold" href="gallery.html">Explore Work</a><button class="menu" id="menuButton">Menu</button></div></div><nav class="mobile-nav" id="mobileNav"><a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="about.html">Our Guild</a><a href="contact.html">Contact</a><a href="admin/login.html">Admin Login</a></nav></header><main>
-<section class="page-intro"><p class="eyebrow">Get in touch</p><h1>Contact</h1><p class="lead">Questions, corrections, licensing requests or editorial enquiries.</p></section><section class="section wrap" style="max-width:760px"><div class="panel"><h2 class="section-title">We would love to hear from you.</h2><p class="lead">For photograph credit corrections, permission requests or general enquiries, please email the editorial team using the contact address configured by the site owner.</p><p class="credit">Replace this text with your official contact email before publishing.</p></div></section>
-</main><footer class="footer"><div class="wrap foot"><div><p class="eyebrow">The Pixel Guild</p><p>An independent photography journal.</p></div><div><a href="about.html">About</a> &nbsp; · &nbsp; <a href="contact.html">Contact</a> &nbsp; · &nbsp; <a href="admin/login.html">Admin</a></div><p>© <span data-year></span> The Pixel Guild. All rights reserved.</p></div></footer><script>document.querySelectorAll('[data-year]').forEach(x=>x.textContent=new Date().getFullYear())</script><script type="module" src=""></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Contact The Pixel Guild or submit your photograph for editorial consideration.">
+<title>Contact & Submit Photography | The Pixel Guild</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="header"><div class="wrap head">
+<a href="index.html"><img class="logo" src="assets/images/pixel-guild-logo.webp" alt="The Pixel Guild"></a>
+<nav class="nav"><a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="about.html">Our Guild</a><a href="contact.html">Contact</a></nav>
+<div class="head-actions"><a class="outline" href="admin/login.html">Admin Login</a><a class="gold" href="gallery.html">Explore Work</a><button class="menu" id="menuButton">Menu</button></div>
+</div><nav class="mobile-nav" id="mobileNav"><a href="index.html">Home</a><a href="gallery.html">Gallery</a><a href="about.html">Our Guild</a><a href="contact.html">Contact</a><a href="admin/login.html">Admin Login</a></nav></header>
+<main>
+<section class="page-intro"><p class="eyebrow">Get in touch</p><h1>Contact & Submit</h1><p class="lead">Have a question, or a photograph you believe deserves to be seen? We'd love to hear from you.</p></section>
+<section class="section wrap" style="max-width:850px;padding-top:35px">
+<div class="panel">
+<p class="eyebrow">The Pixel Guild submissions</p><h2 class="section-title">Submit Your Photo</h2>
+<p class="lead">Share your photograph and the story behind it. Every submission is reviewed by our editorial team. Sending a photograph does not guarantee publication.</p>
+<div id="submissionNotice" class="notice" role="status" aria-live="polite"></div>
+<form id="photoSubmissionForm">
+<div class="form-grid">
+<div class="field"><label for="photographer_name">Photographer's full name *</label><input id="photographer_name" name="photographer_name" required maxlength="120" autocomplete="name" placeholder="Enter your name"></div>
+<div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="Your email address"></div>
+<div class="field"><label for="instagram">Instagram username</label><input id="instagram" name="instagram" maxlength="100" placeholder="@yourusername"></div>
+<div class="field"><label for="country">Country</label><input id="country" name="country" maxlength="100" placeholder="Your country"></div>
+<div class="field"><label for="category">Photography category *</label><select id="category" name="category" required><option value="">Select a category</option><option>Nature & Wildlife</option><option>Landscape</option><option>Portrait</option><option>Street Photography</option><option>Architecture</option><option>Travel</option><option>Macro</option><option>Fine Art</option><option>Documentary</option><option>Other</option></select></div>
+<div class="field"><label for="photo_title">Photograph title *</label><input id="photo_title" name="photo_title" required maxlength="180" placeholder="Give your photograph a title"></div>
+<div class="field full"><label for="story">Tell us about your photograph (optional)</label><textarea id="story" name="story" maxlength="3000" rows="5" placeholder="Share the story behind your photograph..."></textarea></div>
+<div class="field full"><label for="photo_file">Upload your photograph *</label><input id="photo_file" name="photo_file" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required><p class="hint">Accepted formats: JPG, JPEG, PNG and WebP. Maximum file size: 10 MB.</p><div id="filePreview" class="hint" aria-live="polite"></div></div>
+<div class="field full"><label class="consent"><input type="checkbox" id="rightsConsent" required> I confirm that I own this photograph or have permission to submit it, and that the information I provided is accurate. *</label></div>
+<div class="field full"><label class="consent"><input type="checkbox" id="reviewConsent" required> I understand that this is an editorial submission, publication is not guaranteed, and The Pixel Guild may contact me about it. *</label></div>
+<!-- Honeypot field: leave hidden and empty -->
+<div class="hp-field" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+</div>
+<div class="actions"><button class="gold" id="submitPhotoButton" type="submit">Submit Your Photograph</button></div>
+<p class="hint">Your photograph is stored privately while awaiting review. It will not appear in the public gallery unless selected by our editorial team.</p>
+</form></div>
+<div class="panel"><p class="eyebrow">General enquiries</p><h2 class="section-title">Reach the editorial team</h2><p class="lead">For licensing, credit corrections, collaborations or general enquiries, email <a class="credit" href="mailto:amritmishra202@gmail.com">amritmishra202@gmail.com</a>.</p></div>
+</section>
+</main>
+<footer class="footer"><div class="wrap foot"><div><p class="eyebrow">The Pixel Guild</p><p>An independent photography journal.</p></div><div><a href="about.html">About</a> &nbsp; · &nbsp; <a href="contact.html">Contact</a> &nbsp; · &nbsp; <a href="admin/login.html">Admin</a></div><p>© <span data-year></span> The Pixel Guild. All rights reserved.</p></div></footer>
+<script>document.querySelectorAll('[data-year]').forEach(x=>x.textContent=new Date().getFullYear())</script>
+<script type="module" src="assets/js/photo-submission.js"></script>
+</body></html>

@@ -51,3 +51,29 @@ The pages use JavaScript modules, so do not open them by double-clicking the HTM
 
 ## Data fields
 All feature fields are nullable/optional except the database-generated ID and timestamps. Use permission/licence notes to record rights information before publishing third-party work.
+
+
+## Visitor photograph submissions (added)
+
+### Website files
+- `contact.html` now includes the public Submit Your Photo form.
+- `assets/js/photo-submission.js` validates JPG/PNG/WebP uploads (10 MB maximum), uploads to the private `photo-submissions` bucket and inserts a pending row.
+- `admin/submissions.html` and `assets/js/submissions.js` provide an authenticated review queue. The dashboard links to it.
+- Approval copies the private image to the public `photography` bucket and creates a published feature. Review permission/licence before approving.
+
+### Supabase setup
+1. Run `submission-setup.sql` in Supabase SQL Editor. It is safe to run again and does not alter `features`.
+2. Check Storage: `photo-submissions` must remain **Private**.
+3. Deploy the Edge Function in `supabase/functions/notify-photo-submission/` using Supabase CLI:
+   - `supabase login`
+   - `supabase link --project-ref ctjyzlnknrkxlypmsbcg`
+   - `supabase secrets set RESEND_API_KEY=re_... RESEND_FROM="The Pixel Guild <verified-sender@your-domain>" NOTIFICATION_EMAIL=amritmishra202@gmail.com PHOTO_WEBHOOK_SECRET="a-long-random-secret"`
+   - `supabase functions deploy notify-photo-submission --no-verify-jwt`
+4. Configure a Database Webhook in Supabase Dashboard: Database → Webhooks → Create webhook. Table `public.photo_submissions`, event `INSERT`, type `Supabase Edge Function`, function `notify-photo-submission`. Add header `x-photo-webhook-secret` with the exact `PHOTO_WEBHOOK_SECRET` value. Save and test with a submission.
+5. Resend account and verified sender domain are required. Email notifications will not send until the Edge Function is deployed, secrets are set and the Database Webhook is configured. Never put the Resend API key in browser JavaScript.
+
+### Important security notes
+- Visitor uploads are private and not publicly readable. Admins can generate short-lived signed URLs in the review page.
+- Public visitors can insert only `pending` submissions; authenticated admins can review. The existing project currently treats any authenticated Supabase user as an admin, so keep public sign-ups disabled and only create trusted admin users.
+- The public form includes a hidden honeypot and client-side file checks. For a public launch with significant traffic, add CAPTCHA/Turnstile and server-side rate limiting.
+- The form's submit confirmation means the record and file were stored. Email alert delivery is a separate webhook configuration step.
