@@ -12,3 +12,39 @@
     display: none !important;
 }
 .submission-preview{max-width:260px;max-height:180px;object-fit:contain;margin-top:12px;border:1px solid #333}
+
+/* Fix photograph submission form layout */
+
+#photoSubmissionForm .field.full {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+}
+
+#photoSubmissionForm .consent {
+    display: grid !important;
+    grid-template-columns: 18px minmax(0, 1fr);
+    justify-content: start !important;
+    align-items: start;
+    gap: 10px;
+    width: 100%;
+    text-align: left !important;
+    line-height: 1.6;
+}
+
+#photoSubmissionForm .consent input[type="checkbox"] {
+    width: 16px !important;
+    height: 16px;
+    margin: 3px 0 0 !important;
+}
+
+#photoSubmissionForm .field {
+    min-width: 0;
+}
+
+#photoSubmissionForm .field input:not([type="checkbox"]),
+#photoSubmissionForm .field textarea,
+#photoSubmissionForm .field select {
+    box-sizing: border-box;
+    max-width: 100%;
+}
