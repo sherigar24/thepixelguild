@@ -148,3 +148,18 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Our Purpose cards - left aligned text */
+.grid .panel {
+    text-align: left !important;
+}
+
+.grid .panel h2,
+.grid .panel p {
+    text-align: left !important;
+}
+
+.grid .panel .story {
+    margin-left: 0;
+    margin-right: 0;
+}
