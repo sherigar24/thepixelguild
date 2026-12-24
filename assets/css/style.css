@@ -231,3 +231,91 @@ main .grid .panel h2 {
   .about-work { grid-template-columns: 1fr; gap: 25px; }
   .camera-art { max-width: 440px; }
 }
+
+/* Final Our Guild layout: text and camera side by side, four purpose cards in one row. */
+.about-page .about-work {
+  width: min(1240px, calc(100% - 64px));
+  max-width: 1240px !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 76px);
+  padding: clamp(58px, 7vw, 92px) 0;
+  border-block: 1px solid #ffffff18;
+}
+.about-page .about-work-copy { min-width: 0; }
+.about-page .about-work-copy .section-title { margin: 10px 0 24px; }
+.about-page .about-work-copy .story {
+  max-width: 650px;
+  margin: 0 0 18px;
+  text-align: left;
+  line-height: 1.85;
+  font-size: clamp(14px, 1.15vw, 17px);
+}
+.about-page .camera-art {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  justify-self: center;
+  padding: 8px;
+  isolation: isolate;
+}
+.about-page .camera-art::before {
+  content: "";
+  position: absolute;
+  inset: 8% 4% 12%;
+  border: 1px solid #d7b75b40;
+  border-radius: 50%;
+  z-index: -1;
+  box-shadow: 0 0 70px #d7b75b18, inset 0 0 60px #d7b75b0c;
+}
+.about-page .camera-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 14px #d7b75b30);
+}
+.about-page .guild-purpose-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.about-page .guild-purpose-grid .panel {
+  min-width: 0;
+  min-height: 230px;
+  margin: 0;
+  padding: 26px 24px;
+  background: linear-gradient(145deg, #12110e, #0d0d0d);
+  border: 1px solid #3a3322;
+  border-radius: 8px;
+}
+.about-page .guild-purpose-grid .panel h2 {
+  margin: 12px 0 20px;
+  text-align: left !important;
+  font: 600 clamp(20px, 1.8vw, 27px)/1.2 'Playfair Display', Georgia, serif;
+}
+.about-page .guild-purpose-grid .panel .story {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  text-align: left !important;
+  line-height: 1.75;
+  font-size: 14px;
+}
+@media (max-width: 900px) {
+  .about-page .guild-purpose-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-page .about-work { gap: 24px; }
+}
+@media (max-width: 600px) {
+  .about-page .about-work {
+    width: min(100% - 40px, 520px);
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .about-page .camera-art { max-width: 460px; }
+  .about-page .guild-purpose-grid { grid-template-columns: 1fr; }
+  .about-page .guild-purpose-grid .panel { min-height: 0; }
+}
