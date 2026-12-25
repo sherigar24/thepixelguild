@@ -542,3 +542,27 @@ main .grid .panel h2 {
   align-self: stretch !important;
   text-align: left !important;
 }
+
+
+/* FINAL FIX — Our Purpose descriptions must be left-aligned, not centered. */
+.about-page .about-purpose .guild-purpose-grid > .panel {
+  display: block !important;
+  text-align: left !important;
+}
+.about-page .about-purpose .guild-purpose-grid > .panel > p.purpose-description,
+.about-page .about-purpose .guild-purpose-grid > .panel > .story {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  text-indent: 0 !important;
+  white-space: normal !important;
+}
+.about-page .about-purpose .guild-purpose-grid > .panel > h2,
+.about-page .about-purpose .guild-purpose-grid > .panel > .eyebrow {
+  text-align: left !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
