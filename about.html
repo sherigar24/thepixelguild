@@ -12,6 +12,199 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+/* The Pixel Guild — Our Guild page editorial layout */
+.about-page main { overflow: clip; }
+.about-page .page-intro {
+  padding: clamp(82px, 10vw, 132px) 20px clamp(68px, 8vw, 100px);
+}
+.about-page .page-intro h1 {
+  max-width: 1000px;
+  margin: 16px auto 18px;
+  font-size: clamp(42px, 5.8vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+.about-page .page-intro .lead { margin: 0 auto 12px; }
+.about-page .page-intro .story {
+  max-width: 650px;
+  margin: 18px auto 0;
+  text-align: center;
+  line-height: 1.85;
+}
+.about-page .about-editorial {
+  width: min(1120px, calc(100% - 72px));
+  max-width: 1120px !important;
+  display: grid !important;
+  grid-template-columns: minmax(260px, .85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(44px, 8vw, 112px);
+  padding: clamp(66px, 8vw, 104px) 0;
+  border-bottom: 1px solid #ffffff18;
+}
+.about-page .about-editorial-heading,
+.about-page .about-editorial-copy { min-width: 0; }
+.about-page .about-editorial-heading .section-title {
+  max-width: 440px;
+  margin: 12px 0 0;
+  font-size: clamp(36px, 4.2vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+.about-page .about-editorial-copy { padding-top: 20px; }
+.about-page .about-editorial-copy .story {
+  max-width: 660px;
+  margin: 0 0 26px;
+  text-align: left !important;
+  font-size: 15px;
+  line-height: 1.95;
+  color: #c4c0b8;
+}
+.about-page .about-editorial-copy .story:last-child { margin-bottom: 0; }
+.about-page .about-work {
+  width: min(1120px, calc(100% - 72px));
+  max-width: 1120px !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr);
+  align-items: center;
+  gap: clamp(42px, 7vw, 100px);
+  padding: clamp(66px, 8vw, 104px) 0;
+  border-bottom: 1px solid #ffffff18;
+}
+.about-page .about-work-copy { min-width: 0; }
+.about-page .about-work-copy .section-title {
+  margin: 12px 0 26px;
+  font-size: clamp(36px, 4.2vw, 54px);
+  line-height: 1.12;
+}
+.about-page .about-work-copy .story {
+  max-width: 620px;
+  margin: 0 0 22px;
+  text-align: left !important;
+  line-height: 1.9;
+  font-size: 15px;
+  color: #c4c0b8;
+}
+.about-page .camera-art {
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+  align-self: center;
+  padding: 0;
+}
+.about-page .camera-art::before { display: none; }
+.about-page .camera-art img {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 18px #d7b75b28);
+}
+.about-page .about-purpose {
+  width: min(1120px, calc(100% - 72px));
+  max-width: 1120px !important;
+  padding: clamp(66px, 8vw, 100px) 0;
+}
+.about-page .guild-purpose-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  align-items: stretch;
+  gap: 18px;
+  margin-top: 32px !important;
+}
+.about-page .guild-purpose-grid .panel {
+  min-width: 0;
+  min-height: 230px;
+  margin: 0;
+  padding: 26px 24px;
+  background: linear-gradient(145deg, #12110e, #0d0d0d);
+  border: 1px solid #3a3322;
+  border-radius: 8px;
+  text-align: left !important;
+}
+.about-page .guild-purpose-grid .panel .eyebrow { margin: 0 0 14px; }
+.about-page .guild-purpose-grid .panel h2 {
+  margin: 0 0 18px;
+  text-align: left !important;
+  font: 600 21px/1.25 'DM Sans', Arial, sans-serif;
+}
+.about-page .guild-purpose-grid .panel .story {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  text-align: left !important;
+  line-height: 1.8;
+  font-size: 13px;
+}
+.about-page .about-opportunity {
+  width: min(920px, calc(100% - 72px));
+  max-width: 920px !important;
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+.about-page .about-opportunity > .panel {
+  margin: 0;
+  padding: clamp(32px, 5vw, 60px);
+  border: 1px solid #4a3d20;
+  background: radial-gradient(ellipse at 100% 0, #b18b351c, transparent 55%), #10100f;
+}
+.about-page .about-opportunity .section-title {
+  max-width: 760px;
+  margin: 12px 0 26px;
+  font-size: clamp(34px, 4vw, 50px);
+  line-height: 1.14;
+}
+.about-page .about-opportunity .story {
+  max-width: 680px;
+  margin: 0 0 20px;
+  text-align: left !important;
+  line-height: 1.85;
+}
+.about-page .about-belief { border-bottom: 0; }
+.about-page .about-closing { padding-top: clamp(78px, 9vw, 120px); padding-bottom: clamp(78px, 9vw, 120px); }
+@media (max-width: 900px) {
+  .about-page .about-editorial { grid-template-columns: minmax(220px, .8fr) minmax(0, 1.2fr); gap: 36px; }
+  .about-page .about-work { grid-template-columns: minmax(0, 1fr) minmax(250px, .85fr); gap: 32px; }
+  .about-page .guild-purpose-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 650px) {
+  .about-page .about-editorial,
+  .about-page .about-work,
+  .about-page .about-purpose,
+  .about-page .about-opportunity {
+    width: min(100% - 40px, 540px);
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 54px 0;
+  }
+  .about-page .about-editorial-copy { padding-top: 0; }
+  .about-page .about-editorial-heading .section-title { max-width: 100%; }
+  .about-page .camera-art { max-width: 420px; }
+  .about-page .guild-purpose-grid { grid-template-columns: 1fr !important; }
+  .about-page .guild-purpose-grid .panel { min-height: 0; }
+  .about-page .about-opportunity > .panel { padding: 28px 22px; }
+}
+
+  
+/* Final alignment override: all Our Purpose card content is left aligned. */
+.about-page main .about-purpose .guild-purpose-grid > .panel {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+}
+.about-page main .about-purpose .guild-purpose-grid > .panel > .eyebrow,
+.about-page main .about-purpose .guild-purpose-grid > .panel > h2,
+.about-page main .about-purpose .guild-purpose-grid > .panel > .story {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  align-self: stretch !important;
+  text-align: left !important;
+}
+</style>
 </head>
 
 <body class="about-page">
@@ -102,7 +295,7 @@
   </section>
 
   <!-- OUR PURPOSE -->
-  <section class="section wrap">
+  <section class="section wrap about-purpose">
     <p class="eyebrow">What Drives Us</p>
     <h2 class="section-title">Our Purpose</h2>
 
